@@ -23,9 +23,9 @@ WORDS = (
 
 
 def text_of(tokens, seed):
-    # About 1.3 tokens a word for this vocabulary.
+    # About 1.07 tokens a word for this vocabulary with Qwen4's tokenizer.
     generator = random.Random(seed)
-    return " ".join(generator.choice(WORDS) for _ in range(int(tokens / 1.3)))
+    return " ".join(generator.choice(WORDS) for _ in range(int(tokens / 1.07)))
 
 
 def run(url, model, tokens, seed):

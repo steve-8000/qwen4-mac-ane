@@ -112,9 +112,10 @@ stop_running() {
   if launchctl print "$DOMAIN/$LABEL" > /dev/null 2>&1; then
     say "Stopping the running service for the upgrade"
     launchctl bootout "$DOMAIN/$LABEL" || true
+    # launchd lists the job until its process has exited.
     local _
     for _ in $(seq 1 120); do
-      lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t > /dev/null 2>&1 || break
+      launchctl print "$DOMAIN/$LABEL" > /dev/null 2>&1 || break
       sleep 0.5
     done
   fi
@@ -344,7 +345,23 @@ write_plist() {
 PLIST
 }
 
+unload() {
+  launchctl bootout "$DOMAIN/$LABEL" 2> /dev/null || true
+  # launchd lists the job until its process has exited.
+  local _
+  for _ in $(seq 1 120); do
+    loaded || return 0
+    sleep 0.5
+  done
+}
+
 start() {
+  if ready; then
+    echo "already running: $URL/v1"
+    return 0
+  fi
+  # A job without a process (exiting, or waiting out a crash) starts afresh.
+  if loaded && [ -z "$(pid)" ]; then unload; fi
   if ! loaded; then
     # One older log is kept once the log passes 50 MB.
     if [ -f "$LOG" ] && [ "$(stat -f %z "$LOG")" -gt 52428800 ]; then mv "$LOG" "$LOG.1"; fi
@@ -373,16 +390,7 @@ start() {
 
 stop() {
   if loaded; then
-    local p
-    p="$(pid || true)"
-    launchctl bootout "$DOMAIN/$LABEL"
-    if [ -n "$p" ]; then
-      local _
-      for _ in $(seq 1 120); do
-        kill -0 "$p" 2> /dev/null || break
-        sleep 0.5
-      done
-    fi
+    unload
     echo "stopped"
   else
     echo "not running"
