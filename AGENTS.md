@@ -1,7 +1,7 @@
 # Agent install guide
 
 Instructions for an AI coding agent asked to install this project on the user's Mac. Follow the steps in
-order, run every command yourself, and report what you observed. Human-readable docs: [README.md](README.md).
+order, run every command yourself, and report what you observed. Human-readable docs: [README.md](README.md) (Korean), [README.en.md](README.en.md) (English).
 
 ## Goal
 
