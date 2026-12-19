@@ -41,6 +41,19 @@ With the flags the installer writes on a 64 GB Mac (launchd, 500K context, SSD K
 On the test server (128K context, no SSD cache), two 14.5K-token prompts sent at the same time prefilled at
 2,101 and 2,078 tok/s each.
 
+## A fresh one-click install
+
+`install.sh` from this repository, with the model files already on disk (`QWEN4_WEIGHTS_DIR`), finished in 57 s:
+engine download, setup, first start and a checked reply (decode 133 tok/s). Then `bench/prefill.py`, two runs each:
+
+| Prompt | Tokens | Prefill |
+|---|---:|---:|
+| 2K | 1,653 / 1,650 | 1,997 / 1,648 tok/s |
+| 8K | 6,405 / 6,400 | 2,124 / 2,217 tok/s |
+| 32K | 25,421 / 25,475 | 2,073 / 2,065 tok/s |
+
+Short prompts vary more from run to run: a 2K prompt is a single chunk.
+
 ## Does the split change the answers?
 
 | Check | Result |
