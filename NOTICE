@@ -1,0 +1,15 @@
+qwen4-mac-ane
+Copyright 2026 steve-8000
+
+This repository's scripts and documents are licensed under the Apache License 2.0 (LICENSE).
+
+The installer downloads, and does not include:
+
+- Splash, Copyright incoai, Apache License 2.0, https://github.com/incoai/splash
+  The release archive of this repository is built from a modified copy:
+  https://github.com/steve-8000/splash/tree/qwen4-ane (commit 80b23a63858e642ea3e9dd9ab82abcd59b61c1d0),
+  which adds the Neural Engine split of the prefill mixer projections. The archive keeps Splash's LICENSE and
+  THIRD_PARTY_NOTICES, including the MIT-licensed material from llama.cpp.
+- Model files from Hugging Face, each under its own license (Apache License 2.0 at the pinned revisions):
+  dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp, Qwen/Qwen4-35B-A3B (tokenizer files),
+  incoai/Qwen4-35B-A3B-DFlash2, LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA.
