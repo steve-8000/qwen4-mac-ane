@@ -52,7 +52,8 @@ engine download, setup, first start and a checked reply (decode 133 tok/s). Then
 | 8K | 6,405 / 6,400 | 2,124 / 2,217 tok/s |
 | 32K | 25,421 / 25,475 | 2,073 / 2,065 tok/s |
 
-Short prompts vary more from run to run: a 2K prompt is a single chunk.
+Short prompts vary more from run to run. (The script then sized prompts a little short of their targets; it now
+aims at the target token count.)
 
 ## Does the split change the answers?
 
